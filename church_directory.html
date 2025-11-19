@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RHC Church Directory</title>
+    <style>
+        /* ============================================
+           COLOR VARIABLES - Edit these to change colors throughout
+           ============================================ */
+        :root {
+            /* Main Brand Colors */
+            --primary-teal: #006666;        /* Main teal - darker shade */
+            --primary-teal-light: #008080;  /* Lighter teal for gradients */
+            --primary-teal-pale: #B2DFDB;   /* Very light teal for backgrounds */
+            
+            /* Secondary Colors */
+            --grey-dark: #A9A9A9;
+            --grey-light: #E8E8E8;
+            
+            --peach-tan: #F5DEB3;
+            --peach-tan-dark: #DDB892;
+            
+            --oxblood: #800020;  /* Oxblood red - ready to use */
+            
+            /* Neutral Colors */
+            --white: #ffffff;
+            --black: #000000;
+            --text-dark: #2F4F4F;
+            --text-medium: #6c757d;
+            --border-light: #dee2e6;
+            --background-light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Avenir', 'Avenir Next', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-light) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* Responsive: smaller padding on mobile */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-light) 100%);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+        }
+        
+        /* Responsive header */
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 15px;
+            }
+        }
+        
+        .header-logo {
+            max-width: 250px;
+            height: auto;
+            margin-bottom: 15px;
+            filter: brightness(0) invert(1);
+        }
+        
+        @media (max-width: 768px) {
+            .header-logo {
+                max-width: 180px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-logo {
+                max-width: 150px;
+            }
+        }
+        
+        header h1 {
+            font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        /* Responsive title */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            header p {
+                font-size: 0.95em;
+            }
+        }
+        
+        .tabs {
+            display: flex;
+            background: var(--background-light);
+            border-bottom: 3px solid var(--border-light);
+            overflow-x: auto;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            background: #e9ecef;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 150px;
+        }
+        
+        /* Responsive tabs */
+        @media (max-width: 768px) {
+            .tab {
+                padding: 15px 10px;
+                font-size: 14px;
+                min-width: 120px;
+            }
+        }
+        
+        .tab:hover {
+            background: var(--border-light);
+        }
+        
+        .tab.active {
+            background: var(--white);
+            color: var(--primary-teal);
+            border-bottom: 3px solid var(--primary-teal);
+            margin-bottom: -3px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .controls {
+            padding: 30px;
+            background: var(--background-light);
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        /* Responsive controls */
+        @media (max-width: 768px) {
+            .controls {
+                padding: 20px 15px;
+            }
+        }
+        
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive search filters */
+        @media (max-width: 768px) {
+            .search-filters {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 3px rgba(0, 102, 102, 0.1);
+        }
+        
+        textarea {
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .submit-section {
+            background: var(--grey-light);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid var(--grey-dark);
+            margin-bottom: 20px;
+        }
+        
+        .admin-section {
+            background: var(--peach-tan);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid var(--peach-tan-dark);
+        }
+        
+        .btn {
+            background: var(--primary-teal);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: var(--primary-teal-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .btn-success {
+            background: var(--grey-dark);
+        }
+        
+        .btn-success:hover {
+            background: #808080;
+        }
+        
+        .btn-warning {
+            background: var(--peach-tan-dark);
+            color: var(--black);
+        }
+        
+        .btn-warning:hover {
+            background: #CDA882;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .form-container {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 8px;
+        }
+        
+        .form-container.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .file-upload-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-upload-btn {
+            background: var(--primary-teal-pale);
+            border: 2px dashed var(--primary-teal);
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload-btn:hover {
+            background: var(--primary-teal-light);
+            color: var(--white);
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .image-preview {
+            margin-top: 10px;
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 8px;
+            border: 2px solid var(--border-light);
+        }
+        
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            padding: 30px;
+        }
+        
+        /* Responsive grid */
+        @media (max-width: 768px) {
+            .directory-grid {
+                grid-template-columns: 1fr;
+                padding: 20px 15px;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .directory-grid {
+                padding: 15px 10px;
+            }
+        }
+        
+        .listing-card {
+            background: var(--white);
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .listing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: var(--primary-teal);
+        }
+        
+        .listing-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .listing-logo.placeholder {
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .listing-card h3 {
+            color: var(--primary-teal);
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+        
+        .listing-card .owner {
+            color: var(--text-medium);
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        .listing-card .category {
+            display: inline-block;
+            background: var(--primary-teal-pale);
+            color: var(--primary-teal);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .listing-card .details {
+            color: #495057;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .listing-card .contact {
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+            color: var(--text-medium);
+            font-size: 0.9em;
+        }
+        
+        .listing-card .contact div {
+            margin-bottom: 5px;
+            word-break: break-word;
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #dc3545;
+            color: var(--white);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .listing-card:hover .delete-btn {
+            opacity: 1;
+        }
+        
+        .delete-btn:hover {
+            background: #c82333;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 60px 30px;
+            color: var(--text-medium);
+            font-size: 1.2em;
+        }
+        
+        @media (max-width: 768px) {
+            .no-results {
+                padding: 40px 20px;
+                font-size: 1em;
+            }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        /* Responsive modal */
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary-teal);
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text-medium);
+        }
+        
+        .close-modal:hover {
+            color: var(--black);
+        }
+        
+        .success-message {
+            background: var(--grey-light);
+            color: var(--text-dark);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid var(--grey-dark);
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .success-message h3 {
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: var(--background-light);
+            padding: 20px 30px;
+            border-top: 2px solid var(--border-light);
+            text-align: center;
+        }
+        
+        /* Responsive footer */
+        @media (max-width: 768px) {
+            footer {
+                padding: 15px;
+            }
+        }
+        
+        .footer-links {
+            margin-top: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--primary-teal);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        
+        /* Responsive footer links */
+        @media (max-width: 768px) {
+            .footer-links {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .footer-links a {
+                margin: 0;
+            }
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .info-box {
+            background: #E0F2F1;
+            border: 2px solid var(--primary-teal);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #004D40;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://i.imgur.com/placeholder.png" class="header-logo" alt="RHC Life Logo" style="display:none;">
+            <div style="margin-bottom: 15px;">
+                <svg width="250" height="100" viewBox="0 0 250 100" style="max-width: 100%;">
+                    <!-- Mountain silhouette -->
+                    <path d="M 20 60 L 40 40 L 50 50 L 70 30 L 90 45 L 110 35 L 130 50 L 230 50 L 230 60 Z" fill="#f0f0f0" opacity="0.3"/>
+                    
+                    <!-- rhc text in light gray -->
+                    <text x="25" y="85" font-family="Arial, sans-serif" font-size="42" font-weight="300" fill="#e0e0e0">rhc</text>
+                    
+                    <!-- .Life text in coral/red -->
+                    <text x="105" y="85" font-family="Arial, sans-serif" font-size="42" font-weight="600" fill="#ff5252">.Life</text>
+                </svg>
+            </div>
+            <h1>Church Business Directory</h1>
+            <p>Supporting Our Church Family & Community</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('businesses')">🏪 Businesses</button>
+            <button class="tab" onclick="switchTab('hiring')">💼 Jobs & Hiring</button>
+            <button class="tab" onclick="switchTab('skills')">🛠️ Skills & Trades</button>
+            <button class="tab" onclick="switchTab('sharing')">🤝 Community Share</button>
+        </div>
+        
+        <!-- BUSINESSES TAB -->
+        <div id="businessesTab" class="tab-content active">
+            <div class="controls">
+                <div class="submit-section">
+                    <h3>📝 Have a Business to List?</h3>
+                    <p>Submit your business information and it will be reviewed by our admin team.</p>
+                    <button class="btn btn-success" onclick="openSubmissionForm('business')" style="margin-top: 10px;">➕ Submit Business Listing</button>
+                </div>
+                
+                <div class="search-filters">
+                    <input type="text" id="searchBusiness" placeholder="🔍 Search by business name...">
+                    <input type="text" id="searchOwner" placeholder="👤 Search by owner name...">
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn" onclick="openPrintableDirectory()" style="background: var(--oxblood);">
+                        📋 View Printable Directory (A-Z)
+                    </button>
+                </div>
+                
+                <div id="categoryQuickFilter" style="margin-bottom: 20px;"></div>
+                
+                <div class="admin-section">
+                    <button class="btn btn-warning" onclick="toggleAdminForm('business')">
+                        ⚙️ Admin: Add Business Listing
+                    </button>
+                    
+                    <div class="form-container" id="adminFormBusiness">
+                        <div class="form-group">
+                            <label>Business Name *</label>
+                            <input type="text" id="adminBusinessName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Owner First Name *</label>
+                            <input type="text" id="adminOwnerFirst" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Owner Last Name *</label>
+                            <input type="text" id="adminOwnerLast" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <input type="text" id="adminCategory" placeholder="e.g., Construction, Food Service, Consulting" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Logo / Image</label>
+                            <div class="file-upload-wrapper">
+                                <div class="file-upload-btn">
+                                    📷 Click to Upload Image or Drag & Drop
+                                    <input type="file" class="file-upload-input" id="adminLogoFile" accept="image/*" onchange="previewImage(this, 'adminLogoPreview')">
+                                </div>
+                            </div>
+                            <img id="adminLogoPreview" class="image-preview" style="display:none;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Business Details *</label>
+                            <textarea id="adminDetails" placeholder="Describe the business, services offered, etc." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="adminPhone" placeholder="(555) 123-4567">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="adminEmail" placeholder="business@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Website</label>
+                            <input type="url" id="adminWebsite" placeholder="https://example.com">
+                        </div>
+                        
+                        <button class="btn" onclick="addBusinessListing()">➕ Add Listing</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="directory-grid" id="businessGrid"></div>
+        </div>
+        
+        <!-- HIRING TAB -->
+        <div id="hiringTab" class="tab-content">
+            <div class="controls">
+                <div class="submit-section">
+                    <h3>💼 Post a Job Opening</h3>
+                    <p>Looking to hire? Submit your job posting for review.</p>
+                    <button class="btn btn-success" onclick="openSubmissionForm('hiring')" style="margin-top: 10px;">➕ Submit Job Posting</button>
+                </div>
+                
+                <div class="search-filters">
+                    <input type="text" id="searchJob" placeholder="🔍 Search by job title or company...">
+                    <select id="filterJobType">
+                        <option value="">All Job Types</option>
+                        <option value="Full-Time">Full-Time</option>
+                        <option value="Part-Time">Part-Time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Seasonal">Seasonal</option>
+                    </select>
+                </div>
+                
+                <div class="admin-section">
+                    <button class="btn btn-warning" onclick="toggleAdminForm('hiring')">
+                        ⚙️ Admin: Add Job Posting
+                    </button>
+                    
+                    <div class="form-container" id="adminFormHiring">
+                        <div class="form-group">
+                            <label>Job Title *</label>
+                            <input type="text" id="adminJobTitle" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Company Name *</label>
+                            <input type="text" id="adminCompanyName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Contact Person *</label>
+                            <input type="text" id="adminContactPerson" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Job Type *</label>
+                            <select id="adminJobType" required>
+                                <option value="">Select...</option>
+                                <option value="Full-Time">Full-Time</option>
+                                <option value="Part-Time">Part-Time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Seasonal">Seasonal</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Job Description *</label>
+                            <textarea id="adminJobDescription" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Contact Email *</label>
+                            <input type="email" id="adminJobEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Contact Phone</label>
+                            <input type="tel" id="adminJobPhone">
+                        </div>
+                        
+                        <button class="btn" onclick="addJobListing()">➕ Add Job Posting</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="directory-grid" id="hiringGrid"></div>
+        </div>
+        
+        <!-- SKILLS TAB -->
+        <div id="skillsTab" class="tab-content">
+            <div class="controls">
+                <div class="submit-section">
+                    <h3>🛠️ Offer Your Skills or Seek Employment</h3>
+                    <p>Share your skills, trades, or job seeking information with the community.</p>
+                    <button class="btn btn-success" onclick="openSubmissionForm('skills')" style="margin-top: 10px;">➕ Submit Your Profile</button>
+                </div>
+                
+                <div class="search-filters">
+                    <input type="text" id="searchSkills" placeholder="🔍 Search by name or skills...">
+                    <select id="filterSkillType">
+                        <option value="">All Types</option>
+                        <option value="Offering Services">Offering Services</option>
+                        <option value="Seeking Employment">Seeking Employment</option>
+                    </select>
+                </div>
+                
+                <div class="admin-section">
+                    <button class="btn btn-warning" onclick="toggleAdminForm('skills')">
+                        ⚙️ Admin: Add Skills Profile
+                    </button>
+                    
+                    <div class="form-container" id="adminFormSkills">
+                        <div class="form-group">
+                            <label>First Name *</label>
+                            <input type="text" id="adminSkillsFirst" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Last Name *</label>
+                            <input type="text" id="adminSkillsLast" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Type *</label>
+                            <select id="adminSkillType" required>
+                                <option value="">Select...</option>
+                                <option value="Offering Services">Offering Services</option>
+                                <option value="Seeking Employment">Seeking Employment</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Skills / Trade / Expertise *</label>
+                            <textarea id="adminSkillsDescription" placeholder="e.g., Plumbing, Carpentry, Graphic Design, etc." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Experience / Availability</label>
+                            <textarea id="adminSkillsExperience" placeholder="Years of experience, availability, etc."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Contact Email *</label>
+                            <input type="email" id="adminSkillsEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Contact Phone</label>
+                            <input type="tel" id="adminSkillsPhone">
+                        </div>
+                        
+                        <button class="btn" onclick="addSkillsListing()">➕ Add Profile</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="directory-grid" id="skillsGrid"></div>
+        </div>
+        
+        <!-- COMMUNITY SHARE TAB -->
+        <div id="sharingTab" class="tab-content">
+            <div class="controls">
+                <div class="submit-section">
+                    <h3>🤝 Share with the Community</h3>
+                    <p>Offering something free or looking for something? Post it here to help each other out!</p>
+                    <button class="btn btn-success" onclick="openSubmissionForm('sharing')" style="margin-top: 10px;">➕ Submit a Share Post</button>
+                </div>
+                
+                <div class="search-filters">
+                    <input type="text" id="searchSharing" placeholder="🔍 Search posts...">
+                    <select id="filterShareType">
+                        <option value="">All Types</option>
+                        <option value="Offering">Offering / Giving</option>
+                        <option value="Looking For">Looking For / Wanted</option>
+                    </select>
+                </div>
+                
+                <div class="admin-section">
+                    <button class="btn btn-warning" onclick="toggleAdminForm('sharing')">
+                        ⚙️ Admin: Add Share Post
+                    </button>
+                    
+                    <div class="form-container" id="adminFormSharing">
+                        <div class="form-group">
+                            <label>Post Type *</label>
+                            <select id="adminShareType" required>
+                                <option value="">Select...</option>
+                                <option value="Offering">Offering / Giving</option>
+                                <option value="Looking For">Looking For / Wanted</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Title / Item Name *</label>
+                            <input type="text" id="adminShareTitle" placeholder="e.g., Free Baby Food, Need Landscaping Rock" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Description *</label>
+                            <textarea id="adminShareDescription" placeholder="Describe what you're offering or looking for..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Posted By (First Name) *</label>
+                            <input type="text" id="adminShareFirstName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Posted By (Last Name)</label>
+                            <input type="text" id="adminShareLastName" placeholder="Optional - can use first name only">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Contact Email *</label>
+                            <input type="email" id="adminShareEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Contact Phone</label>
+                            <input type="tel" id="adminSharePhone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Photo (optional)</label>
+                            <div class="file-upload-wrapper">
+                                <div class="file-upload-btn">
+                                    📷 Click to Upload Photo
+                                    <input type="file" class="file-upload-input" id="adminSharePhoto" accept="image/*" onchange="previewImage(this, 'adminSharePhotoPreview')">
+                                </div>
+                            </div>
+                            <img id="adminSharePhotoPreview" class="image-preview" style="display:none;">
+                        </div>
+                        
+                        <button class="btn" onclick="addSharingPost()">➕ Add Post</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="directory-grid" id="sharingGrid"></div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 RHC Church. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" onclick="openModal('privacy')">Privacy Policy</a>
+                <a href="#" onclick="openModal('terms')">Terms of Use</a>
+                <a href="#" onclick="openModal('disclaimer')">Disclaimer</a>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Submission Form Modal -->
+    <div id="submissionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal" onclick="closeSubmissionModal()">&times;</span>
+                <h2 id="submissionModalTitle">Submit Listing</h2>
+            </div>
+            <div id="submissionFormContent"></div>
+        </div>
+    </div>
+    
+    <!-- Info Modals -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal" onclick="closeInfoModal()">&times;</span>
+                <h2 id="infoModalTitle">Information</h2>
+            </div>
+            <div id="infoModalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // IMPORTANT: Replace this with your actual admin email address
+        const ADMIN_EMAIL = 'admin@rhc.life'; // ⚠️ CHANGE THIS TO YOUR EMAIL
+        
+        let businesses = [];
+        let jobs = [];
+        let skills = [];
+        let sharingPosts = [];
+        
+        function init() {
+            loadSampleData();
+            updateFilters();
+            renderAll();
+            
+            document.getElementById('searchBusiness').addEventListener('input', () => renderBusinesses());
+            document.getElementById('searchOwner').addEventListener('input', () => renderBusinesses());
+            document.getElementById('filterCategory').addEventListener('change', () => renderBusinesses());
+            document.getElementById('searchJob').addEventListener('input', () => renderJobs());
+            document.getElementById('filterJobType').addEventListener('change', () => renderJobs());
+            document.getElementById('searchSkills').addEventListener('input', () => renderSkills());
+            document.getElementById('filterSkillType').addEventListener('change', () => renderSkills());
+            document.getElementById('searchSharing').addEventListener('input', () => renderSharingPosts());
+            document.getElementById('filterShareType').addEventListener('change', () => renderSharingPosts());
+        }
+        
+        function loadSampleData() {
+            businesses = [
+                {
+                    id: 1,
+                    businessName: "Smith Construction",
+                    ownerFirst: "John",
+                    ownerLast: "Smith",
+                    category: "Construction",
+                    logoUrl: "",
+                    details: "Full-service construction company specializing in residential remodeling and new builds. 25 years of experience serving our community.",
+                    phone: "(555) 123-4567",
+                    email: "john@smithconstruction.com",
+                    website: "https://smithconstruction.com"
+                }
+            ];
+            
+            jobs = [
+                {
+                    id: 1,
+                    jobTitle: "Administrative Assistant",
+                    companyName: "Grace Community Services",
+                    contactPerson: "Sarah Williams",
+                    jobType: "Full-Time",
+                    description: "Seeking organized administrative assistant for non-profit organization. Handle scheduling, correspondence, and office management.",
+                    email: "sarah@graceservices.org",
+                    phone: "(555) 234-5678"
+                }
+            ];
+            
+            skills = [
+                {
+                    id: 1,
+                    firstName: "Michael",
+                    lastName: "Brown",
+                    skillType: "Offering Services",
+                    skillsDescription: "Licensed electrician with 15 years experience. Available for residential and commercial electrical work.",
+                    experience: "Available weekends and evenings",
+                    email: "mbrown@email.com",
+                    phone: "(555) 345-6789"
+                }
+            ];
+            
+            sharingPosts = [
+                {
+                    id: 1,
+                    shareType: "Offering",
+                    title: "Free Baby Food (unopened)",
+                    description: "We have 12 jars of unopened organic baby food that our little one didn't like. Stage 2, various flavors. Free to anyone who can use them!",
+                    firstName: "Jennifer",
+                    lastName: "Martinez",
+                    email: "jmartinez@email.com",
+                    phone: "(555) 456-7890",
+                    photoUrl: ""
+                },
+                {
+                    id: 2,
+                    shareType: "Looking For",
+                    title: "Looking for Landscaping Rock",
+                    description: "Starting a garden project and need landscaping rocks. If you have extras from a project you'd like to give away, I'd love to take them off your hands!",
+                    firstName: "Tom",
+                    lastName: "",
+                    email: "tomh@email.com",
+                    phone: "",
+                    photoUrl: ""
+                }
+            ];
+        }
+        
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+        
+        function toggleAdminForm(type) {
+            const formId = 'adminForm' + type.charAt(0).toUpperCase() + type.slice(1);
+            document.getElementById(formId).classList.toggle('active');
+        }
+        
+        function openSubmissionForm(type) {
+            const modal = document.getElementById('submissionModal');
+            const title = document.getElementById('submissionModalTitle');
+            const content = document.getElementById('submissionFormContent');
+            
+            if (type === 'business') {
+                title.textContent = 'Submit Business Listing';
+                content.innerHTML = getBusinessSubmissionForm();
+            } else if (type === 'hiring') {
+                title.textContent = 'Submit Job Posting';
+                content.innerHTML = getHiringSubmissionForm();
+            } else if (type === 'skills') {
+                title.textContent = 'Submit Skills Profile';
+                content.innerHTML = getSkillsSubmissionForm();
+            } else if (type === 'sharing') {
+                title.textContent = 'Submit Community Share Post';
+                content.innerHTML = getSharingSubmissionForm();
+            }
+            
+            modal.classList.add('active');
+        }
+        
+        function closeSubmissionModal() {
+            document.getElementById('submissionModal').classList.remove('active');
+        }
+        
+        function getBusinessSubmissionForm() {
+            return `
+                <div class="info-box">
+                    <strong>📧 Submission Process:</strong> After submitting, your listing will be sent to our admin team for review. You'll receive confirmation once it's approved and posted.
+                </div>
+                <form onsubmit="submitBusinessForm(event)">
+                    <div class="form-group">
+                        <label>Business Name *</label>
+                        <input type="text" id="subBusinessName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your First Name *</label>
+                        <input type="text" id="subOwnerFirst" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Last Name *</label>
+                        <input type="text" id="subOwnerLast" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <input type="text" id="subCategory" placeholder="e.g., Construction, Food Service, Consulting" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Logo / Image</label>
+                        <div class="file-upload-wrapper">
+                            <div class="file-upload-btn">
+                                📷 Click to Upload Image or Drag & Drop
+                                <input type="file" class="file-upload-input" id="subLogoFile" accept="image/*" onchange="previewImage(this, 'subLogoPreview')">
+                            </div>
+                        </div>
+                        <img id="subLogoPreview" class="image-preview" style="display:none;">
+                    </div>
+                    <div class="form-group">
+                        <label>Business Description *</label>
+                        <textarea id="subDetails" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="subPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="subEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Website</label>
+                        <input type="url" id="subWebsite">
+                    </div>
+                    <button type="submit" class="btn btn-success">📧 Submit for Review</button>
+                </form>
+            `;
+        }
+        
+        function getSharingSubmissionForm() {
+            return `
+                <div class="info-box">
+                    <strong>📧 Submission Process:</strong> After submitting, your post will be sent to our admin team for review. You'll receive confirmation once it's approved and posted.
+                    <br><br>
+                    <strong>💡 Remember:</strong> This is for FREE items, trades, or community help - no money transactions on this site!
+                </div>
+                <form onsubmit="submitSharingForm(event)">
+                    <div class="form-group">
+                        <label>Post Type *</label>
+                        <select id="subShareType" required>
+                            <option value="">Select...</option>
+                            <option value="Offering">Offering / Giving</option>
+                            <option value="Looking For">Looking For / Wanted</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Title / Item Name *</label>
+                        <input type="text" id="subShareTitle" placeholder="e.g., Free Baby Food, Need Landscaping Rock" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea id="subShareDescription" placeholder="Describe what you're offering or looking for..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Your First Name *</label>
+                        <input type="text" id="subShareFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Last Name (optional)</label>
+                        <input type="text" id="subShareLastName" placeholder="Can use first name only for privacy">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Email *</label>
+                        <input type="email" id="subShareEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Phone</label>
+                        <input type="tel" id="subSharePhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Photo (optional)</label>
+                        <div class="file-upload-wrapper">
+                            <div class="file-upload-btn">
+                                📷 Click to Upload Photo
+                                <input type="file" class="file-upload-input" id="subSharePhoto" accept="image/*" onchange="previewImage(this, 'subSharePhotoPreview')">
+                            </div>
+                        </div>
+                        <img id="subSharePhotoPreview" class="image-preview" style="display:none;">
+                    </div>
+                    <button type="submit" class="btn btn-success">📧 Submit for Review</button>
+                </form>
+            `;
+        }
+        
+        function getHiringSubmissionForm() {
+            return `
+                <div class="info-box">
+                    <strong>📧 Submission Process:</strong> After submitting, your job posting will be sent to our admin team for review. You'll receive confirmation once it's approved and posted.
+                </div>
+                <form onsubmit="submitHiringForm(event)">
+                    <div class="form-group">
+                        <label>Job Title *</label>
+                        <input type="text" id="subJobTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name *</label>
+                        <input type="text" id="subCompanyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" id="subContactPerson" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Job Type *</label>
+                        <select id="subJobType" required>
+                            <option value="">Select...</option>
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Seasonal">Seasonal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Job Description *</label>
+                        <textarea id="subJobDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Email *</label>
+                        <input type="email" id="subJobEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Phone</label>
+                        <input type="tel" id="subJobPhone">
+                    </div>
+                    <button type="submit" class="btn btn-success">📧 Submit for Review</button>
+                </form>
+            `;
+        }
+        
+        function getSkillsSubmissionForm() {
+            return `
+                <div class="info-box">
+                    <strong>📧 Submission Process:</strong> After submitting, your profile will be sent to our admin team for review. You'll receive confirmation once it's approved and posted.
+                </div>
+                <form onsubmit="submitSkillsForm(event)">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" id="subSkillsFirst" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" id="subSkillsLast" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type *</label>
+                        <select id="subSkillType" required>
+                            <option value="">Select...</option>
+                            <option value="Offering Services">Offering Services</option>
+                            <option value="Seeking Employment">Seeking Employment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Skills / Trade / Expertise *</label>
+                        <textarea id="subSkillsDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Experience / Availability</label>
+                        <textarea id="subSkillsExperience"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Email *</label>
+                        <input type="email" id="subSkillsEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Phone</label>
+                        <input type="tel" id="subSkillsPhone">
+                    </div>
+                    <button type="submit" class="btn btn-success">📧 Submit for Review</button>
+                </form>
+            `;
+        }
+        
+        function submitBusinessForm(event) {
+            event.preventDefault();
+            
+            // Get logo image as base64
+            const logoPreview = document.getElementById('subLogoPreview');
+            const logoData = logoPreview.style.display === 'block' ? logoPreview.src : '';
+            
+            const formData = {
+                type: 'Business Listing',
+                businessName: document.getElementById('subBusinessName').value,
+                ownerFirst: document.getElementById('subOwnerFirst').value,
+                ownerLast: document.getElementById('subOwnerLast').value,
+                category: document.getElementById('subCategory').value,
+                logoData: logoData ? '(Image attached)' : 'No image',
+                details: document.getElementById('subDetails').value,
+                phone: document.getElementById('subPhone').value,
+                email: document.getElementById('subEmail').value,
+                website: document.getElementById('subWebsite').value
+            };
+            
+            sendSubmissionEmail(formData);
+        }
+        
+        function submitSharingForm(event) {
+            event.preventDefault();
+            
+            const photoPreview = document.getElementById('subSharePhotoPreview');
+            const photoData = photoPreview.style.display === 'block' ? photoPreview.src : '';
+            
+            const formData = {
+                type: 'Community Share Post',
+                shareType: document.getElementById('subShareType').value,
+                title: document.getElementById('subShareTitle').value,
+                description: document.getElementById('subShareDescription').value,
+                firstName: document.getElementById('subShareFirstName').value,
+                lastName: document.getElementById('subShareLastName').value,
+                email: document.getElementById('subShareEmail').value,
+                phone: document.getElementById('subSharePhone').value,
+                photoData: photoData ? '(Photo attached)' : 'No photo'
+            };
+            
+            sendSubmissionEmail(formData);
+        }
+        
+        function submitHiringForm(event) {
+            event.preventDefault();
+            
+            const formData = {
+                type: 'Job Posting',
+                jobTitle: document.getElementById('subJobTitle').value,
+                companyName: document.getElementById('subCompanyName').value,
+                contactPerson: document.getElementById('subContactPerson').value,
+                jobType: document.getElementById('subJobType').value,
+                description: document.getElementById('subJobDescription').value,
+                email: document.getElementById('subJobEmail').value,
+                phone: document.getElementById('subJobPhone').value
+            };
+            
+            sendSubmissionEmail(formData);
+        }
+        
+        function submitSkillsForm(event) {
+            event.preventDefault();
+            
+            const formData = {
+                type: 'Skills Profile',
+                firstName: document.getElementById('subSkillsFirst').value,
+                lastName: document.getElementById('subSkillsLast').value,
+                skillType: document.getElementById('subSkillType').value,
+                skillsDescription: document.getElementById('subSkillsDescription').value,
+                experience: document.getElementById('subSkillsExperience').value,
+                email: document.getElementById('subSkillsEmail').value,
+                phone: document.getElementById('subSkillsPhone').value
+            };
+            
+            sendSubmissionEmail(formData);
+        }
+        
+        function sendSubmissionEmail(formData) {
+            // Create email body
+            let emailBody = `New ${formData.type} Submission from RHC Church Directory\n\n`;
+            emailBody += '='.repeat(50) + '\n\n';
+            
+            for (const [key, value] of Object.entries(formData)) {
+                if (key !== 'type' && value) {
+                    const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+                    emailBody += `${label}: ${value}\n`;
+                }
+            }
+            
+            emailBody += '\n' + '='.repeat(50) + '\n';
+            emailBody += 'Please review and add to the directory if appropriate.';
+            
+            // Create mailto link
+            const subject = encodeURIComponent(`New ${formData.type} Submission`);
+            const body = encodeURIComponent(emailBody);
+            const mailtoLink = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show success message
+            showSuccessMessage(formData.type);
+        }
+        
+        function showSuccessMessage(type) {
+            const content = document.getElementById('submissionFormContent');
+            content.innerHTML = `
+                <div class="success-message">
+                    <h3>✅ Thank You!</h3>
+                    <p>Your ${type} has been submitted for review.</p>
+                    <p>Our admin team will review your submission and post it if everything looks good.</p>
+                    <p>You should receive confirmation via email once it's approved.</p>
+                </div>
+                <button class="btn" onclick="closeSubmissionModal()">Close</button>
+            `;
+        }
+        
+        function openModal(type) {
+            const modal = document.getElementById('infoModal');
+            const title = document.getElementById('infoModalTitle');
+            const content = document.getElementById('infoModalContent');
+            
+            if (type === 'privacy') {
+                title.textContent = 'Privacy Policy';
+                content.innerHTML = `
+                    <h3>Privacy Policy</h3>
+                    <p><strong>Last Updated:</strong> November 2024</p>
+                    
+                    <h4>Information We Collect</h4>
+                    <p>The RHC Church Directory collects and displays the following information submitted by church members:</p>
+                    <ul>
+                        <li>Business names and contact information</li>
+                        <li>Personal names and professional details</li>
+                        <li>Skills, trades, and employment information</li>
+                        <li>Contact details (phone, email, website)</li>
+                    </ul>
+                    
+                    <h4>How We Use Information</h4>
+                    <p>All information submitted is used solely for the purpose of connecting church members with services, job opportunities, and skilled individuals within our community.</p>
+                    
+                    <h4>Information Sharing</h4>
+                    <p>Information displayed in this directory is visible to all visitors of this website. By submitting your information, you consent to its public display on this platform.</p>
+                    
+                    <h4>Data Security</h4>
+                    <p>We take reasonable measures to protect the information displayed in this directory. However, no online platform can guarantee complete security.</p>
+                    
+                    <h4>Your Rights</h4>
+                    <p>You have the right to:</p>
+                    <ul>
+                        <li>Request removal of your listing at any time</li>
+                        <li>Update your information</li>
+                        <li>Contact us with privacy concerns</li>
+                    </ul>
+                    
+                    <h4>Contact</h4>
+                    <p>For privacy concerns or to request removal of your information, please contact: ${ADMIN_EMAIL}</p>
+                `;
+            } else if (type === 'terms') {
+                title.textContent = 'Terms of Use';
+                content.innerHTML = `
+                    <h3>Terms of Use</h3>
+                    <p><strong>Last Updated:</strong> November 2024</p>
+                    
+                    <h4>Acceptance of Terms</h4>
+                    <p>By accessing and using the RHC Church Directory, you accept and agree to be bound by these Terms of Use.</p>
+                    
+                    <h4>Purpose</h4>
+                    <p>This directory is provided as a service to connect members of RHC Church with businesses, job opportunities, and skilled individuals within our church community.</p>
+                    
+                    <h4>Listing Submissions</h4>
+                    <p>All submissions are subject to review and approval by church administrators. We reserve the right to:</p>
+                    <ul>
+                        <li>Approve or reject any submission</li>
+                        <li>Edit submissions for clarity or appropriateness</li>
+                        <li>Remove listings at any time</li>
+                    </ul>
+                    
+                    <h4>User Conduct</h4>
+                    <p>Users agree to:</p>
+                    <ul>
+                        <li>Provide accurate and truthful information</li>
+                        <li>Use the directory respectfully and appropriately</li>
+                        <li>Not submit misleading, offensive, or inappropriate content</li>
+                        <li>Respect the privacy of other community members</li>
+                    </ul>
+                    
+                    <h4>Church Member Verification</h4>
+                    <p>This directory is intended for active members of RHC Church. Administrators reserve the right to verify church membership before approving listings.</p>
+                    
+                    <h4>Modifications</h4>
+                    <p>We reserve the right to modify these terms at any time. Continued use of the directory constitutes acceptance of modified terms.</p>
+                    
+                    <h4>Contact</h4>
+                    <p>Questions about these terms? Contact: ${ADMIN_EMAIL}</p>
+                `;
+            } else if (type === 'disclaimer') {
+                title.textContent = 'Disclaimer';
+                content.innerHTML = `
+                    <h3>Disclaimer</h3>
+                    <p><strong>Last Updated:</strong> November 2024</p>
+                    
+                    <h4>No Endorsement</h4>
+                    <p>Inclusion in the RHC Church Directory does not constitute an endorsement by RHC Church of any business, service, or individual. The directory is provided as a community resource only.</p>
+                    
+                    <h4>Information Accuracy</h4>
+                    <p>While we strive to maintain accurate information, RHC Church makes no warranties or representations about the accuracy, reliability, or completeness of any information in this directory.</p>
+                    
+                    <h4>Third-Party Transactions</h4>
+                    <p>RHC Church is not responsible for:</p>
+                    <ul>
+                        <li>The quality of services or products provided by listed businesses</li>
+                        <li>Employment relationships formed through job postings</li>
+                        <li>Contracts or agreements made between directory users</li>
+                        <li>Any disputes arising from transactions or relationships</li>
+                    </ul>
+                    
+                    <h4>Verification</h4>
+                    <p>Users are encouraged to:</p>
+                    <ul>
+                        <li>Verify credentials and qualifications independently</li>
+                        <li>Check references before engaging services</li>
+                        <li>Exercise due diligence in all transactions</li>
+                        <li>Report any concerns to church administrators</li>
+                    </ul>
+                    
+                    <h4>Limitation of Liability</h4>
+                    <p>RHC Church, its staff, and administrators shall not be held liable for any damages, losses, or disputes arising from the use of this directory or from interactions between directory users.</p>
+                    
+                    <h4>Use at Your Own Risk</h4>
+                    <p>Use of this directory and any resulting transactions or relationships are at your own risk. Users assume full responsibility for their decisions and actions.</p>
+                    
+                    <h4>Reporting Issues</h4>
+                    <p>If you experience issues with any listing or have concerns, please contact: ${ADMIN_EMAIL}</p>
+                `;
+            }
+            
+            modal.classList.add('active');
+        }
+        
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('active');
+        }
+        
+        // Business Listings Functions
+        function addBusinessListing() {
+            const businessName = document.getElementById('adminBusinessName').value.trim();
+            const ownerFirst = document.getElementById('adminOwnerFirst').value.trim();
+            const ownerLast = document.getElementById('adminOwnerLast').value.trim();
+            const category = document.getElementById('adminCategory').value.trim();
+            const details = document.getElementById('adminDetails').value.trim();
+            
+            if (!businessName || !ownerFirst || !ownerLast || !category || !details) {
+                alert('Please fill in all required fields (marked with *)');
+                return;
+            }
+            
+            // Get logo image as base64
+            const logoPreview = document.getElementById('adminLogoPreview');
+            const logoUrl = logoPreview.style.display === 'block' ? logoPreview.src : '';
+            
+            const newListing = {
+                id: Date.now(),
+                businessName,
+                ownerFirst,
+                ownerLast,
+                category,
+                logoUrl: logoUrl,
+                details,
+                phone: document.getElementById('adminPhone').value.trim(),
+                email: document.getElementById('adminEmail').value.trim(),
+                website: document.getElementById('adminWebsite').value.trim()
+            };
+            
+            businesses.push(newListing);
+            updateFilters();
+            renderBusinesses();
+            clearBusinessForm();
+            alert('✅ Business listing added successfully!');
+        }
+        
+        function clearBusinessForm() {
+            document.getElementById('adminBusinessName').value = '';
+            document.getElementById('adminOwnerFirst').value = '';
+            document.getElementById('adminOwnerLast').value = '';
+            document.getElementById('adminCategory').value = '';
+            document.getElementById('adminLogoFile').value = '';
+            document.getElementById('adminLogoPreview').style.display = 'none';
+            document.getElementById('adminDetails').value = '';
+            document.getElementById('adminPhone').value = '';
+            document.getElementById('adminEmail').value = '';
+            document.getElementById('adminWebsite').value = '';
+        }
+        
+        function deleteBusinessListing(id) {
+            if (confirm('Are you sure you want to delete this listing?')) {
+                businesses = businesses.filter(b => b.id !== id);
+                updateFilters();
+                renderBusinesses();
+            }
+        }
+        
+        function renderBusinesses() {
+            const searchBusiness = document.getElementById('searchBusiness').value.toLowerCase();
+            const searchOwner = document.getElementById('searchOwner').value.toLowerCase();
+            const filterCategory = document.getElementById('filterCategory').value;
+            
+            let filtered = businesses.filter(listing => {
+                const matchesBusiness = listing.businessName.toLowerCase().includes(searchBusiness);
+                const matchesOwner = (listing.ownerFirst.toLowerCase() + ' ' + listing.ownerLast.toLowerCase()).includes(searchOwner);
+                const matchesCategory = !filterCategory || listing.category === filterCategory;
+                
+                return matchesBusiness && matchesOwner && matchesCategory;
+            });
+            
+            const grid = document.getElementById('businessGrid');
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="no-results">No businesses found. Try adjusting your search filters.</div>';
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(listing => {
+                const logoHtml = listing.logoUrl 
+                    ? `<img src="${listing.logoUrl}" alt="${listing.businessName} logo" class="listing-logo">`
+                    : `<div class="listing-logo placeholder">${listing.businessName.charAt(0)}</div>`;
+                
+                const contactHtml = `
+                    ${listing.phone ? `<div>📞 ${listing.phone}</div>` : ''}
+                    ${listing.email ? `<div>✉️ ${listing.email}</div>` : ''}
+                    ${listing.website ? `<div>🌐 <a href="${listing.website}" target="_blank">${listing.website}</a></div>` : ''}
+                `;
+                
+                return `
+                    <div class="listing-card">
+                        <button class="delete-btn" onclick="deleteBusinessListing(${listing.id})">🗑️ Delete</button>
+                        ${logoHtml}
+                        <h3>${listing.businessName}</h3>
+                        <div class="owner">Owner: ${listing.ownerFirst} ${listing.ownerLast}</div>
+                        <div class="category">${listing.category}</div>
+                        <div class="details">${listing.details}</div>
+                        <div class="contact">${contactHtml || '<div>Contact info not provided</div>'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Sharing Posts Functions
+        function addSharingPost() {
+            const shareType = document.getElementById('adminShareType').value;
+            const title = document.getElementById('adminShareTitle').value.trim();
+            const description = document.getElementById('adminShareDescription').value.trim();
+            const firstName = document.getElementById('adminShareFirstName').value.trim();
+            const email = document.getElementById('adminShareEmail').value.trim();
+            
+            if (!shareType || !title || !description || !firstName || !email) {
+                alert('Please fill in all required fields (marked with *)');
+                return;
+            }
+            
+            const photoPreview = document.getElementById('adminSharePhotoPreview');
+            const photoUrl = photoPreview.style.display === 'block' ? photoPreview.src : '';
+            
+            const newPost = {
+                id: Date.now(),
+                shareType,
+                title,
+                description,
+                firstName,
+                lastName: document.getElementById('adminShareLastName').value.trim(),
+                email,
+                phone: document.getElementById('adminSharePhone').value.trim(),
+                photoUrl: photoUrl
+            };
+            
+            sharingPosts.push(newPost);
+            renderSharingPosts();
+            clearSharingForm();
+            alert('✅ Share post added successfully!');
+        }
+        
+        function clearSharingForm() {
+            document.getElementById('adminShareType').value = '';
+            document.getElementById('adminShareTitle').value = '';
+            document.getElementById('adminShareDescription').value = '';
+            document.getElementById('adminShareFirstName').value = '';
+            document.getElementById('adminShareLastName').value = '';
+            document.getElementById('adminShareEmail').value = '';
+            document.getElementById('adminSharePhone').value = '';
+            document.getElementById('adminSharePhoto').value = '';
+            document.getElementById('adminSharePhotoPreview').style.display = 'none';
+        }
+        
+        function deleteSharingPost(id) {
+            if (confirm('Are you sure you want to delete this post?')) {
+                sharingPosts = sharingPosts.filter(p => p.id !== id);
+                renderSharingPosts();
+            }
+        }
+        
+        function renderSharingPosts() {
+            const searchSharing = document.getElementById('searchSharing').value.toLowerCase();
+            const filterShareType = document.getElementById('filterShareType').value;
+            
+            let filtered = sharingPosts.filter(post => {
+                const matchesSearch = post.title.toLowerCase().includes(searchSharing) || 
+                                    post.description.toLowerCase().includes(searchSharing) ||
+                                    post.firstName.toLowerCase().includes(searchSharing);
+                const matchesType = !filterShareType || post.shareType === filterShareType;
+                
+                return matchesSearch && matchesType;
+            });
+            
+            const grid = document.getElementById('sharingGrid');
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="no-results">No posts found. Try adjusting your search filters.</div>';
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(post => {
+                const posterName = post.lastName ? `${post.firstName} ${post.lastName}` : post.firstName;
+                const categoryColor = post.shareType === 'Offering' ? 'background: #d4edda; color: #155724;' : 'background: #fff3cd; color: #856404;';
+                const photoHtml = post.photoUrl ? `<img src="${post.photoUrl}" alt="${post.title}" class="listing-logo">` : '';
+                
+                return `
+                    <div class="listing-card">
+                        <button class="delete-btn" onclick="deleteSharingPost(${post.id})">🗑️ Delete</button>
+                        ${photoHtml}
+                        <h3>${post.title}</h3>
+                        <div class="category" style="${categoryColor}">${post.shareType}</div>
+                        <div class="details">${post.description}</div>
+                        <div class="contact">
+                            <div><strong>Posted by:</strong> ${posterName}</div>
+                            ${post.phone ? `<div>📞 ${post.phone}</div>` : ''}
+                            <div>✉️ ${post.email}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Job Listings Functions
+        function addJobListing() {
+            const jobTitle = document.getElementById('adminJobTitle').value.trim();
+            const companyName = document.getElementById('adminCompanyName').value.trim();
+            const contactPerson = document.getElementById('adminContactPerson').value.trim();
+            const jobType = document.getElementById('adminJobType').value;
+            const description = document.getElementById('adminJobDescription').value.trim();
+            const email = document.getElementById('adminJobEmail').value.trim();
+            
+            if (!jobTitle || !companyName || !contactPerson || !jobType || !description || !email) {
+                alert('Please fill in all required fields (marked with *)');
+                return;
+            }
+            
+            const newJob = {
+                id: Date.now(),
+                jobTitle,
+                companyName,
+                contactPerson,
+                jobType,
+                description,
+                email,
+                phone: document.getElementById('adminJobPhone').value.trim()
+            };
+            
+            jobs.push(newJob);
+            renderJobs();
+            clearJobForm();
+            alert('✅ Job posting added successfully!');
+        }
+        
+        function clearJobForm() {
+            document.getElementById('adminJobTitle').value = '';
+            document.getElementById('adminCompanyName').value = '';
+            document.getElementById('adminContactPerson').value = '';
+            document.getElementById('adminJobType').value = '';
+            document.getElementById('adminJobDescription').value = '';
+            document.getElementById('adminJobEmail').value = '';
+            document.getElementById('adminJobPhone').value = '';
+        }
+        
+        function deleteJobListing(id) {
+            if (confirm('Are you sure you want to delete this job posting?')) {
+                jobs = jobs.filter(j => j.id !== id);
+                renderJobs();
+            }
+        }
+        
+        function renderJobs() {
+            const searchJob = document.getElementById('searchJob').value.toLowerCase();
+            const filterJobType = document.getElementById('filterJobType').value;
+            
+            let filtered = jobs.filter(job => {
+                const matchesSearch = job.jobTitle.toLowerCase().includes(searchJob) || 
+                                    job.companyName.toLowerCase().includes(searchJob);
+                const matchesType = !filterJobType || job.jobType === filterJobType;
+                
+                return matchesSearch && matchesType;
+            });
+            
+            const grid = document.getElementById('hiringGrid');
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="no-results">No job postings found. Try adjusting your search filters.</div>';
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(job => {
+                return `
+                    <div class="listing-card">
+                        <button class="delete-btn" onclick="deleteJobListing(${job.id})">🗑️ Delete</button>
+                        <h3>${job.jobTitle}</h3>
+                        <div class="owner">${job.companyName}</div>
+                        <div class="category">${job.jobType}</div>
+                        <div class="details">${job.description}</div>
+                        <div class="contact">
+                            <div><strong>Contact:</strong> ${job.contactPerson}</div>
+                            ${job.phone ? `<div>📞 ${job.phone}</div>` : ''}
+                            <div>✉️ ${job.email}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Skills Listings Functions
+        function addSkillsListing() {
+            const firstName = document.getElementById('adminSkillsFirst').value.trim();
+            const lastName = document.getElementById('adminSkillsLast').value.trim();
+            const skillType = document.getElementById('adminSkillType').value;
+            const skillsDescription = document.getElementById('adminSkillsDescription').value.trim();
+            const email = document.getElementById('adminSkillsEmail').value.trim();
+            
+            if (!firstName || !lastName || !skillType || !skillsDescription || !email) {
+                alert('Please fill in all required fields (marked with *)');
+                return;
+            }
+            
+            const newSkill = {
+                id: Date.now(),
+                firstName,
+                lastName,
+                skillType,
+                skillsDescription,
+                experience: document.getElementById('adminSkillsExperience').value.trim(),
+                email,
+                phone: document.getElementById('adminSkillsPhone').value.trim()
+            };
+            
+            skills.push(newSkill);
+            renderSkills();
+            clearSkillsForm();
+            alert('✅ Skills profile added successfully!');
+        }
+        
+        function clearSkillsForm() {
+            document.getElementById('adminSkillsFirst').value = '';
+            document.getElementById('adminSkillsLast').value = '';
+            document.getElementById('adminSkillType').value = '';
+            document.getElementById('adminSkillsDescription').value = '';
+            document.getElementById('adminSkillsExperience').value = '';
+            document.getElementById('adminSkillsEmail').value = '';
+            document.getElementById('adminSkillsPhone').value = '';
+        }
+        
+        function deleteSkillsListing(id) {
+            if (confirm('Are you sure you want to delete this profile?')) {
+                skills = skills.filter(s => s.id !== id);
+                renderSkills();
+            }
+        }
+        
+        function renderSkills() {
+            const searchSkills = document.getElementById('searchSkills').value.toLowerCase();
+            const filterSkillType = document.getElementById('filterSkillType').value;
+            
+            let filtered = skills.filter(skill => {
+                const matchesSearch = skill.firstName.toLowerCase().includes(searchSkills) || 
+                                    skill.lastName.toLowerCase().includes(searchSkills) ||
+                                    skill.skillsDescription.toLowerCase().includes(searchSkills);
+                const matchesType = !filterSkillType || skill.skillType === filterSkillType;
+                
+                return matchesSearch && matchesType;
+            });
+            
+            const grid = document.getElementById('skillsGrid');
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="no-results">No profiles found. Try adjusting your search filters.</div>';
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(skill => {
+                return `
+                    <div class="listing-card">
+                        <button class="delete-btn" onclick="deleteSkillsListing(${skill.id})">🗑️ Delete</button>
+                        <h3>${skill.firstName} ${skill.lastName}</h3>
+                        <div class="category">${skill.skillType}</div>
+                        <div class="details">${skill.skillsDescription}</div>
+                        ${skill.experience ? `<div class="details"><strong>Experience:</strong> ${skill.experience}</div>` : ''}
+                        <div class="contact">
+                            ${skill.phone ? `<div>📞 ${skill.phone}</div>` : ''}
+                            <div>✉️ ${skill.email}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function updateFilters() {
+            const categories = [...new Set(businesses.map(b => b.category))].sort();
+            const select = document.getElementById('filterCategory');
+            const currentValue = select.value;
+            
+            select.innerHTML = '<option value="">All Categories</option>';
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                select.appendChild(option);
+            });
+            
+            select.value = currentValue;
+        }
+        
+        function renderAll() {
+            renderBusinesses();
+            renderJobs();
+            renderSkills();
+            renderSharingPosts();
+        }
+        
+        init();
+    </script>
+</body>
+</html>
